@@ -1,0 +1,88 @@
+POO - Simulador (Fácil) - Nível 6
+
+Simulator Télos - Nível 6
+Modelagem de Objetos e Design Orientado a Objetos
+Sejam bem-vindos ao Simulator - Nível 6! Neste nível, você teve a oportunidade de aprender
+conceitos sobre programação orientada a objetos. Vamos avaliar esse conhecimento.
+
+1. Identificação de atributos e métodos
+class_name Enemy
+var health: int
+var velocity: int
+var direction: String
+func move():
+print("Movendo...")
+func jump():
+print("Pulando...")
+
+Pergunta: Quais são os atributos e quais são os métodos da classe?
+##Atributos: velocity (do tipo int) e direction (do tipo String). Eles representam o estado ou os dados do objeto.
+##Métodos: move() e jump(). Eles representam o comportamento ou as ações que o objeto pode realizar.
+
+2. Múltipla escolha – conceito de classe
+Pergunta: O que é uma classe em programação orientada a objetos?
+A) Um valor armazenado na memória
+B) Um modelo que define atributos e comportamentos
+C) Um tipo de variável
+D) Um comando de repetição
+
+##Resposta correta: B) Um modelo que define atributos e comportamentos.  Uma classe funciona como uma "planta de construção" ou um molde. Ela não é o objeto em si, mas a definição do que os objetos criados a partir dela terão e farão.
+
+3. Análise de acesso
+class_name Enemy
+var health: int = 100
+var e1 = Enemy.new()
+var e2 = Enemy.new()
+e1.health = 50
+
+Pergunta: Qual será o valor de e2.health? Explique.
+##Resposta: O valor será 100. Explicação: e1 e e2 são instâncias (objetos) diferentes da classe Enemy. Quando você altera e1.health = 50, isso afeta apenas o espaço de memória reservado para e1. O objeto e2 mantém seu valor inicial padrão definido na classe.
+
+4. Análise de acesso
+class_name Enemy
+var _health: int = 100
+var e = Enemy.new()
+e._health = 50
+
+Pergunta: Qual será o valor de e._health? Explique.
+##Resposta: O valor será 50. Explicação: Em linguagens como GDScript (Godot), o prefixo _ (underscore) é uma convenção para indicar que um atributo deve ser tratado como privado (protegido), mas ele não impede tecnicamente o acesso direto. Portanto, o código funciona e o valor é alterado. Em outras linguagens (como Java ou C#), isso causaria um erro de compilação se a variável fosse declarada como private.
+
+5. Associação de conceito
+class_name Enemy
+var health: int = 100
+func display():
+print("Enemy com vida: " + str(health))
+class_name BossEnemy
+extends Enemy
+var special_attack: int = 50
+var boss = BossEnemy.new()
+boss.display()
+
+Pergunta: Por que boss consegue chamar display()?
+##Resposta: Por causa do conceito de Herança. Explicação: A classe BossEnemy utiliza a palavra-chave extends Enemy, o que significa que ela "herda" todas as características (variáveis e funções) da classe pai (Enemy). Como display() está definido em Enemy, ele se torna automaticamente disponível em BossEnemy.
+
+6. Associação de conceito
+class_name Enemy
+func move():
+print("Movendo")
+class_name JumpingEnemy
+extends Enemy
+func move():
+print("Pulando")
+var e: Enemy = JumpingEnemy.new()
+e.move()
+
+Pergunta: O que será exibido ao executar e.move()?
+##Resposta: Será exibido "Pulando". Explicação: Este é um exemplo de Polimorfismo e Sobrescrita de Método (Override). Embora a variável e tenha o tipo Enemy, o objeto real criado na memória é um JumpingEnemy. Como JumpingEnemy redefine o método move(), a versão da subclasse é a que prevalece no momento da execução.
+
+7. Verdadeiro ou Falso
+(v) Métodos podem alterar atributos
+(F) Métodos não podem receber parâmetros
+(V) Métodos representam comportamentos
+
+8. Diferença entre objetos
+var e1 = Enemy.new()
+var e2 = Enemy.new()
+
+Pergunta: e1 e e2 são o mesmo objeto? Explique.
+##Resposta: Não. Explicação: Cada vez que você chama Enemy.new(), o computador reserva um novo endereço dememória diferente para aquele objeto. Eles são duas "pessoas" diferentes da mesma "espécie" (classe). Mesmo que todos os seus atributos fossem idênticos, eles continuariam sendo identidades distintas no sistema.
